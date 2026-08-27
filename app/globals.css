@@ -1,0 +1,183 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  background: linear-gradient(135deg, #74ebd5 0%, #9face6 100%);
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 360px;
+  background: #fff;
+  border-radius: 24px;
+  padding: 36px 28px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+/* 나라/도시 검색 */
+.search-form {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.search-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.search-form input:focus {
+  outline: none;
+  border-color: #6c8cff;
+}
+
+.search-form button {
+  border: none;
+  background: #6c8cff;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.search-form button:hover {
+  opacity: 0.85;
+}
+
+.locate-btn {
+  border: none;
+  background: none;
+  color: #6c8cff;
+  font-size: 12px;
+  padding: 0;
+  margin-bottom: 20px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.state {
+  color: #666;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.error-text {
+  color: #e6494f;
+}
+
+/* 요청대로 지역 / 기온 / 아이콘을 큼직하게 보여주는 영역 */
+.location {
+  font-size: 18px;
+  color: #444;
+  margin: 0 0 6px;
+}
+
+.big-icon {
+  width: 140px;
+  height: 140px;
+  margin: 4px 0;
+}
+
+.big-temp {
+  font-size: 56px;
+  font-weight: 700;
+  color: #222;
+  margin: 4px 0 2px;
+}
+
+.description {
+  color: #777;
+  font-size: 15px;
+  margin: 0 0 22px;
+}
+
+/* 오늘 / 내일 예보 */
+.forecast-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  border-top: 1px solid #eee;
+  padding-top: 18px;
+}
+
+.forecast-card {
+  background: #f6f8fb;
+  border-radius: 14px;
+  padding: 14px 8px;
+}
+
+.forecast-label {
+  font-size: 13px;
+  color: #888;
+  margin: 0 0 4px;
+}
+
+.forecast-icon {
+  width: 48px;
+  height: 48px;
+}
+
+.forecast-temp {
+  font-size: 14px;
+  color: #333;
+  margin: 4px 0 0;
+}
+
+.forecast-temp .max {
+  font-weight: 700;
+}
+
+.forecast-temp .min {
+  color: #888;
+}
+
+.retry-btn {
+  margin-top: 12px;
+  border: none;
+  background: #6c8cff;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.retry-btn:hover {
+  opacity: 0.85;
+}
+
+/* ===== 작은 화면(휴대폰) 대응 ===== */
+/* 위쪽 body의 뷰포트 설정과 함께, 화면이 아주 좁을 때는
+   카드 안쪽 여백과 큰 글씨 크기를 살짝 줄여서 답답해 보이지 않게 한다. */
+@media (max-width: 380px) {
+  body {
+    padding: 12px;
+  }
+
+  .card {
+    padding: 28px 18px;
+  }
+
+  .big-icon {
+    width: 110px;
+    height: 110px;
+  }
+
+  .big-temp {
+    font-size: 46px;
+  }
+}
